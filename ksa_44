@@ -1,0 +1,188 @@
+-- Obtém o serviço de jogadores
+local Players = game:GetService("Players")
+local plr = Players.LocalPlayer
+
+-- Carrega o modelo do monstro
+local model = game:GetObjects("rbxassetid://17523790773")[1]
+local monkyContainer = model:FindFirstChild("MonkyContainer")
+local mobChar = monkyContainer and monkyContainer:FindFirstChild("Main") and monkyContainer.Main:FindFirstChild("Monky")
+
+-- Verifica se o personagem do monstro foi encontrado
+if not mobChar then
+    warn("Monky character not found")
+    return
+end
+
+-- Adiciona o personagem do monstro ao workspace
+mobChar.Parent = workspace
+
+-- Configura as propriedades do monstro
+local humanoid = mobChar:WaitForChild("Humanoid")
+local hrp = mobChar:WaitForChild("HumanoidRootPart")
+hrp.CFrame = plr.Character.HumanoidRootPart.CFrame + Vector3.new(0, 40, 0)
+humanoid.MaxHealth = 999999999
+humanoid.Health = 999999999
+humanoid.WalkSpeed = 32
+humanoid.JumpPower = 300
+humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+
+-- Substitui o personagem do jogador pelo do monstro
+local oldChar = plr.Character
+plr.Character = mobChar
+
+-- Configura a câmera para seguir o monstro
+local cam = workspace.CurrentCamera
+cam.CameraSubject = humanoid
+cam.CFrame = hrp.CFrame
+
+-- Remove o personagem antigo do jogador, se houver
+if oldChar and oldChar ~= mobChar then
+    oldChar:Destroy()
+end
+
+-- Remove o módulo principal do monstro, se houver
+if monkyContainer then
+    local mainModule = monkyContainer:FindFirstChild("MainModule")
+    if mainModule then
+        mainModule:Destroy()
+    end
+end
+
+-- Cria a interface do controlador na tela do jogador
+local ControllerGui = Instance.new("ScreenGui")
+ControllerGui.Name = "ControllerGui"
+ControllerGui.Parent = plr:WaitForChild("PlayerGui")
+
+-- Cria o template da caixa de texto
+local TextBoxTemplate = Instance.new("Frame")
+TextBoxTemplate.Name = "TextBoxTemplate"
+TextBoxTemplate.Parent = ControllerGui
+TextBoxTemplate.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+TextBoxTemplate.BackgroundTransparency = 1
+TextBoxTemplate.BorderColor3 = Color3.fromRGB(27, 42, 53)
+TextBoxTemplate.BorderSizePixel = 1
+TextBoxTemplate.Position = UDim2.new(0, 0, 0, 0)
+TextBoxTemplate.Size = UDim2.new(1, 0, 0, 50)
+TextBoxTemplate.AnchorPoint = Vector2.new(0, 0)
+TextBoxTemplate.Visible = false
+TextBoxTemplate.ZIndex = 1
+TextBoxTemplate.ClipsDescendants = false
+TextBoxTemplate.LayoutOrder = 0
+TextBoxTemplate.Active = false
+
+-- Cria a caixa de texto
+local Box = Instance.new("TextBox")
+Box.Name = "Box"
+Box.Parent = TextBoxTemplate
+Box.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+Box.BackgroundTransparency = 0
+Box.BorderColor3 = Color3.fromRGB(30, 30, 30)
+Box.BorderSizePixel = 0
+Box.Position = UDim2.new(0, 5, 0, 20)
+Box.Size = UDim2.new(1, -10, 0, 25)
+Box.Font = Enum.Font.SourceSans
+Box.Text = ""
+Box.TextColor3 = Color3.fromRGB(255, 255, 255)
+Box.TextSize = 14
+Box.TextScaled = false
+Box.TextWrapped = false
+Box.TextTransparency = 0
+Box.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+Box.TextStrokeTransparency = 1
+Box.AnchorPoint = Vector2.new(0, 0)
+Box.Visible = true
+Box.ZIndex = 1
+Box.ClipsDescendants = false
+Box.LayoutOrder = 0
+Box.ClearTextOnFocus = true
+Box.PlaceholderText = ""
+Box.PlaceholderColor3 = Color3.fromRGB(200, 200, 200)
+Box.MultiLine = false
+Box.Active = true
+Box.LineHeight = 1
+Box.CursorPosition = 1
+Box.TextEditable = true
+Box.MaxVisibleGraphemes = -1
+
+-- Cria o canto arredondado da caixa de texto
+local UICorner = Instance.new("UICorner")
+UICorner.Name = "UICorner"
+UICorner.Parent = Box
+
+-- Cria o rótulo de texto
+local TextLabel = Instance.new("TextLabel")
+TextLabel.Name = "TextLabel"
+TextLabel.Parent = TextBoxTemplate
+TextLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+TextLabel.BackgroundTransparency = 1
+TextLabel.BorderColor3 = Color3.fromRGB(27, 42, 53)
+TextLabel.BorderSizePixel = 1
+TextLabel.Position = UDim2.new(0, 5, 0, 0)
+TextLabel.Size = UDim2.new(1, -10, 0, 20)
+TextLabel.Font = Enum.Font.SourceSans
+TextLabel.Text = "Speed"
+TextLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextLabel.TextSize = 14
+TextLabel.TextScaled = false
+TextLabel.TextWrapped = false
+TextLabel.TextTransparency = 0
+TextLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+TextLabel.TextStrokeTransparency = 1
+TextLabel.AnchorPoint = Vector2.new(0, 0)
+TextLabel.Visible = true
+TextLabel.ZIndex = 1
+TextLabel.ClipsDescendants = false
+TextLabel.LayoutOrder = 0
+TextLabel.Active = false
+TextLabel.LineHeight = 1
+TextLabel.MaxVisibleGraphemes = -1
+
+-- Cria o quadro
+local Frame = Instance.new("Frame")
+Frame.Name = "Frame"
+Frame.Parent = ControllerGui
+Frame.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+Frame.BackgroundTransparency = 0
+Frame.BorderColor3 = Color3.fromRGB(27, 42, 53)
+Frame.BorderSizePixel = 0
+Frame.Position = UDim2.new(0.05000000074505806, 0, 0.6000000238418579, 0)
+Frame.Size = UDim2.new(0, 150, 0, 165)
+Frame.AnchorPoint = Vector2.new(0, 0)
+Frame.Visible = true
+Frame.ZIndex = 1
+Frame.ClipsDescendants = false
+Frame.LayoutOrder = 0
+Frame.Active = true
+
+-- Cria o canto arredondado do quadro
+local UICorner = Instance.new("UICorner")
+UICorner.Name = "UICorner"
+UICorner.Parent = Frame
+
+-- Cria o título do quadro
+local Title = Instance.new("TextLabel")
+Title.Name = "Title"
+Title.Parent = Frame
+Title.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Title.BackgroundTransparency = 1
+Title.BorderColor3 = Color3.fromRGB(27, 42, 53)
+Title.BorderSizePixel = 1
+Title.Position = UDim2.new(0, 5, 0, 0)
+Title.Size = UDim2.new(1, -10, 0, 25)
+Title.Font = Enum.Font.SourceSansBold
+Title.Text = "Grandosla"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 14
+Title.TextScaled = false
+Title.TextWrapped = false
+Title.TextTransparency = 0
+Title.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+Title.TextStrokeTransparency = 1
+Title.AnchorPoint = Vector2.new(0, 0)
+Title.Visible = true
+Title.ZIndex = 1
+Title.ClipsDescendants = false
+Title.LayoutOrder = 0
+Title.Active = false
+Title.LineHeight = 1
+Title.MaxVisibleGraphemes = -1
